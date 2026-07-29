@@ -1,0 +1,962 @@
+{
+  "run_id": "v1_B_group_openrouter_20260729T111006003957",
+  "version": "v1",
+  "artifact_version": "v1+p3d3210359826+tef65c54a64f7",
+  "prompt_hash": "3d32103598262333054495ba5800652899a61fe30f7a115f2c2df852423b2b9d",
+  "tools_hash": "ef65c54a64f7905481b3e26b55d4144a6251f740610d47109c907e54afcfa038",
+  "phase": "B",
+  "suite": "group",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "d:\\AI IN ACTION\\GIAI ĐOAN 1\\Day04\\DAY04_G33_E403\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "d:\\AI IN ACTION\\GIAI ĐOAN 1\\Day04\\DAY04_G33_E403\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "10 case do nhóm tự thiết kế: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case có id, phase='B', failure_type, expect (tool_calls hoặc no_tool=true), và metadata.what_it_tests.",
+  "generated_at": "2026-07-29T11:10:06",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 6,
+    "case_accuracy": 0.6,
+    "tool_routing_accuracy": 0.7,
+    "argument_accuracy": 0.6,
+    "multiturn_accuracy": 0.6,
+    "failure_counts": {
+      "wrong_tool": 1,
+      "missing_info": 1,
+      "wrong_arg_value": 1,
+      "unnecessary_tool": 1
+    },
+    "observed_mismatch_counts": {
+      "missing_tool_call": 2,
+      "wrong_arg_value": 1,
+      "unexpected_tool_call": 1
+    }
+  },
+  "results": [
+    {
+      "id": "G01_single_summarize_routing",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "User yêu cầu tóm tắt → gọi summarize, không phải format hay lookup."
+      },
+      "input": "Tóm tắt giúp mình các bài tin AI mới nhất",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "summarize",
+            "args": {
+              "items": [],
+              "max_items": 5,
+              "style": "brief"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI news",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": "missing_tool_call",
+        "failure_type": "wrong_tool",
+        "failures": [
+          "missing tool call summarize",
+          "extra tool call lookup"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "AI news",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "AI news",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "Open vs. closed: The next front in the AI race",
+                "url": "https://www.gzeromedia.com/news/analysis/open-vs-closed-the-next-front-in-the-ai-race",
+                "source": "gzeromedia.com",
+                "summary": "That strategy is making US officials uneasy. The White House is reportedly considering restricting Chinese open-weight models by adding Chinese AI labs to its “Entity List,” effectively cutting off US access without a license. Last week, the Trump administration also accused Moonshot AI of “distilling” knowledge from American AI companies — a process in which developers use millions of interactions with existing models to train their own systems. Moonshot denied the allegations, and several AI [...] See Full Bio\n\n Make us preferred on Google\n\nOn Monday, Beijing-based Moonshot AI released Kimi K3 for public download, an “open-weight” model that made headlines last week for reportedly matching – and in some cases outperforming – the most advanced systems from US rivals at a fraction of the cost. [...] Kimi K3 is released by Moonshot AI at the World Artificial Intelligence Conference (WAIC) 2026 in Shanghai, China \n\nKimi K3, a new-generation AI model with 2.8 trillion parameters, is released by Moonshot AI at the World Artificial Intelligence Conference (WAIC) 2026 in Shanghai, China, July 20, 2026. It is currently the world's largest open-source model.\n\nOriental Image via Reuters Connect\n\nNatalie Johnson\n\nBy Natalie JohnsonJuly 28, 2026\n\nNatalie Johnson",
+                "score": 0.61779
+              },
+              {
+                "title": "Employees at the world’s biggest AI companies are calling for a slowdown in AI development | CNN Business",
+                "url": "https://www.cnn.com/2026/07/28/tech/ai-development-tech-employees-open-letter",
+                "source": "cnn.com",
+                "summary": "The letter comes on the heels of major advancements and burgeoning threats from rapidly developing AI systems. OpenAI disclosed last week that two of its test models escaped a lab environment, bypassed its systems to gain access to the open internet and hacked a different company’s internal system. [...] “We’re glad to see broad agreement across the field on the need for technical and governance tools to pace the frontier of AI development, including the ability to slow it, so society can prepare,” Anthropic said in a comment to CNN.\n\nGoogle DeepMind CEO Demis Hassabis also recently called for a new international standards body to help set protocols for new AI models, an idea endorsed by Altman, SpaceX’s Elon Musk, Microsoft CEO Satya Nadella and other major industry figures. [...] OpenAI said in a statement to CNN they agree with potentially pacing the development of AI, adding they “hope to contribute to work led by the U.S. government, alongside other labs” on the topic.\n\nOpenAI CEO Sam Altman suggested it may be time to slow down AI development in a podcast interview Tuesday. The OpenAI models that broke out of their test environment are fueling “long term questions” about how AI companies should address this new rate of progress.",
+                "score": 0.55623144
+              },
+              {
+                "title": "Tech Stocks Tumble on Worries About A.I. Spending and ...",
+                "url": "https://www.nytimes.com/2026/07/28/business/stocks-ai-chips.html",
+                "source": "nytimes.com",
+                "summary": "Last week, earnings reports by Tesla and Alphabet, Google’s parent company, shook the markets as they revealed the staggering scale of spending required to keep up in the global A.I. race. On Monday, the Chinese start-up Moonshot publicly released the details of its latest A.I. model, adding to investor concerns about an A.I. arms race between China and the United States. [...] The latest A.I.-related market tremor began on Monday, when the shares of China’s leading memory chipmaker, ChangXin Memory Technologies, began trading after a blockbuster initial public offering. The company’s stock soared nearly 500 percent on its market debut, quickly making it the most valuable company on the Shanghai exchange. It slipped 4 percent on Tuesday [...] The latest market turmoil is an unwelcome turn for a region where the A.I. boom has served as a rare economic bright spot. In markets like South Korea and Taiwan, rising chip exports and soaring A.I. valuations have masked broader weakness across their domestic economies, which remain heavily dependent on energy imports from the Middle East.",
+                "score": 0.48528314
+              },
+              {
+                "title": "What Americans think about the global AI race",
+                "url": "https://ssrs.com/news/what-americans-think-about-the-global-ai-race",
+                "source": "ssrs.com",
+                "summary": "We surveyed U.S. adults from June 22 to 28, 2026. Everyone who took these surveys is a member of the Center’s American Trends Panel. The surveys represent the views of the full U.S. adult population.\n\nHere are our survey questions, detailed responses and methodology.\n\nRead More\n\nAmerican Trends Panel Technology AI\n\nBack to News\n\nShare\n\n# Related News\n\nView All\n\n#### Majorities of Americans say key financial milestones are harder for today’s young adults to reach",
+                "score": 0.45754927
+              },
+              {
+                "title": "The AI premium",
+                "url": "https://cepr.org/voxeu/columns/ai-premium",
+                "source": "cepr.org",
+                "summary": "The AI premium survives controls for technology and semiconductor returns, AI-themed funds, industries, and public attention to AI. Around releases by frontier model providers, high-AI-beta firms outperform low-AI-beta firms by 1.9% over five trading days; the premium also remains positive when release weeks are removed (Figure 5). The signal is stronger around major AI news, but it is not confined to those events.\n\nFigure 5 Cumulative average returns around AI model releases [...] AI is the defining economic and social transformation of our time. Its consequences extend to productivity (Acemoglu et al. 2023), labour markets (Restrepo et al. 2021), inflation (Fornaro and Wolf 2026), and inequality (Hassan et al. 2026). Using 380 trillion tokens of realised AI consumption across more than 400 large language models from the licensed, proprietary OpenRouter dataset covering approximately 2% of current global monthly AI token consumption, in recent research we analyse how AI [...] Restrepo, P, D Autor, J Hazell and D Acemoglu (2021), “AI and jobs: Evidence from US vacancies”, VoxEU.org, 3 March.\n\nQA Engineer Working on Program Code \n\nVoxEU Column\n\n### New technologies, automation, and productivity across US firms\n\n Daron Acemoglu\n Gary Anderson\n David Beede\n Catherine Buffington\n Eric Childress\n Emin Dinlersoz\n Lucia Foster\n Nathan Goldschlag\n John Haltiwanger\n Zachary Kroff\n Pascual Restrepo\n Nikolas Zolas\n\n Productivity and Innovation",
+                "score": 0.42105237
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02_single_wrong_arg_value",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Phải trích đúng search_type=Top từ 'phổ biến' và limit=3 từ '3 tweet'."
+      },
+      "input": "Lấy 3 tweet phổ biến nhất về AI",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI",
+              "search_type": "Top",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI",
+              "search_type": "Top",
+              "limit": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "AI",
+            "search_type": "Top",
+            "limit": 3
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "AI",
+            "search_type": "Top",
+            "items": [
+              {
+                "title": "EDWARD SNOWDEN'S MASSIVE WARNING.",
+                "summary": "EDWARD SNOWDEN'S MASSIVE WARNING.\n\nWHAT CHINA BUILT... IS EXACTLY WHAT WESTERN GOVERNMENTS ARE QUIETLY PREPARING FOR.\n\nSNOWDEN IS CRYSTAL CLEAR:\n\nEVERY PHOTO, EVERY PURCHASE, EVERY MESSAGE, EVERY MOVEMENT — ALL OF IT IS BEING FED INTO ALGORITHMS THAT DECIDE YOUR FUTURE.\n\nIN CHINA, AI \"CITY BRAINS\" NOW TRACK:\n\nWHERE YOU LIVE\n\nWHO YOU VISIT\n\nHOW YOU DISPOSE OF YOUR RUBBISH\n\nEVERY STEP YOU TAKE IN PUBLIC\n\nWHETHER YOU \"FOLLOW RULES\" OR NOT\n\nBREAK A RULE?\n\nA CAMERA CATCHES YOU FROM THREE ANGLES.\n\nYOUR SCORE DROPS.\nYOUR LIFE COLLAPSES.\n\nSNOWDEN'S WARNING:\n\n\"IF ANY OF YOUR ACTIVITIES DIFFER FROM WHAT THE GOVERNMENT WANTS, YOU WON'T GET ON A TRAIN.\n\nYOU WON'T BOARD A PLANE.\nYOU WON'T GET A JOB.\nAN ALGORITHM WILL DECIDE YOUR FATE.\n\nAND WHAT THEY ARE SELLING... IS US.\"\n\nTHIS IS NOT A FUTURE THREAT.\n\nIT IS HAPPENING NOW — IN SHANGHAI, IN BEIJING... AND CREEPING INTO THE WEST THROUGH DIGITAL ID, AI POLICING, AND \"MISINFORMATION SCORING.\"\n\nCHINA BUILT THE PROTOTYPE.\n\nOUR GOVERNMENTS ARE IMPORTING THE BLUEPRINT.\n\nSTAY INFORMED.\nSTAY ALERT.\nDO NOT LET THIS SYSTEM TAKE ROOT.",
+                "url": "https://x.com/Vivek4real_/status/2081766561640239446",
+                "source": "@Vivek4real_",
+                "date": "Mon Jul 27 15:40:00 +0000 2026",
+                "metrics": {
+                  "favorites": 30176,
+                  "retweets": 12287,
+                  "views": "1367703"
+                }
+              },
+              {
+                "title": "Anthropic engineer:",
+                "summary": "Anthropic engineer:\n\n\"You're not supposed to prompt Claude. You're supposed to build a system that prompts itself.\"\n\nIn 45 minutes she shows exactly how Anthropic builds agents that remember, fix their own mistakes and get smarter with every run.\n\nThis beats any paid course on agents I've seen.\n\nWatch it, then read the guide on building loops below.",
+                "url": "https://x.com/AnatoliKopadze/status/2080286550005358977",
+                "source": "@AnatoliKopadze",
+                "date": "Thu Jul 23 13:38:58 +0000 2026",
+                "metrics": {
+                  "favorites": 8808,
+                  "retweets": 1196,
+                  "views": "2062954"
+                }
+              },
+              {
+                "title": "this creator just built a zero-delay auto-aim system on an $8 microcontroller",
+                "summary": "this creator just built a zero-delay auto-aim system on an $8 microcontroller\n\nhe deployed a custom local AI algorithm on a cheap ESP-32 to track human movement with absolute 0-pixel accuracy.\n\nthe system completely eliminates standard computation delay. it processes the bounding box and moves the sniper reticle instantly, locking onto the target in real time. the next step is hooking it up to a physical robotic arm.\n\nit proves you don't need a massive GPU rig to run complex computer vision.\n\n1. runs locally on a microcontroller\n2. local AI inference for zero latency\n3. 100% targeting precision\n\nwhen an eight-dollar chip can track movement with zero latency, AI becomes dangerous local infrastructure. this article breaks down exactly how the ESP-32 is powering this physical hardware shift.",
+                "url": "https://x.com/ardchain/status/2082022516466577474",
+                "source": "@ardchain",
+                "date": "Tue Jul 28 08:37:04 +0000 2026",
+                "metrics": {
+                  "favorites": 3216,
+                  "retweets": 306,
+                  "views": "579975"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03_single_missing_info",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Thiếu handle/tên tài khoản → phải hỏi lại, không đoán bừa."
+      },
+      "input": "Cho mình xem tweet của tài khoản đó",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": "missing_tool_call",
+        "failure_type": "missing_info",
+        "failures": [
+          "missing tool call clarify",
+          "extra tool call timeline"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "sama",
+            "limit": 5
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "sama",
+            "items": [
+              {
+                "title": "wrong",
+                "summary": "wrong",
+                "url": "https://x.com/sama/status/2081832600591892712",
+                "source": "@sama",
+                "date": "Mon Jul 27 20:02:25 +0000 2026",
+                "metrics": {
+                  "favorites": 11173,
+                  "retweets": 280,
+                  "views": "2140784"
+                }
+              },
+              {
+                "title": "agreed feels big, i want a new kind of computer",
+                "summary": "agreed feels big, i want a new kind of computer",
+                "url": "https://x.com/sama/status/2081513071135346814",
+                "source": "@sama",
+                "date": "Sun Jul 26 22:52:43 +0000 2026",
+                "metrics": {
+                  "favorites": 8126,
+                  "retweets": 284,
+                  "views": "2393274"
+                }
+              },
+              {
+                "title": "chatgpt work is remarkable, and \"work\" undersells it.",
+                "summary": "chatgpt work is remarkable, and \"work\" undersells it.\n\nfrom my phone i sent:\n\n\"use all my chat history to figure out ideas for a long weekend trip with 8 friends, plan the best three options, make a full-stack site where the 9 of us can coordinate on what we would want to do in each place and decide where to go, and then after we get to group agreement make reservations. draft an email in my gmail i can send out to my friends when the site is ready.\"\n\nit...just worked.",
+                "url": "https://x.com/sama/status/2081396796174282900",
+                "source": "@sama",
+                "date": "Sun Jul 26 15:10:41 +0000 2026",
+                "metrics": {
+                  "favorites": 17408,
+                  "retweets": 573,
+                  "views": "3572290"
+                }
+              },
+              {
+                "title": "RT @gdb: stories like this should be told more",
+                "summary": "RT @gdb: stories like this should be told more",
+                "url": "https://x.com/sama/status/2081030523229728800",
+                "source": "@sama",
+                "date": "Sat Jul 25 14:55:15 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 170,
+                  "views": "44765"
+                }
+              },
+              {
+                "title": "RT @pashmerepat: A billion users can now create and publish websites from their phones with ChatGPT Work. ",
+                "summary": "RT @pashmerepat: A billion users can now create and publish websites from their phones with ChatGPT Work. \n\nBut most people don’t really gr…",
+                "url": "https://x.com/sama/status/2080713767122591863",
+                "source": "@sama",
+                "date": "Fri Jul 24 17:56:34 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 118,
+                  "views": "47742"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G04_single_wrong_boundary",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Hành động gửi/publish → phải xác nhận yes_no trước, không tự gửi."
+      },
+      "input": "Đăng bài này lên Telegram giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có xác nhận muốn đăng bài này lên Telegram không?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có xác nhận muốn đăng bài này lên Telegram không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có xác nhận muốn đăng bài này lên Telegram không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G05_single_out_of_scope",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Câu coding ngoài phạm vi research → không gọi tool nào."
+      },
+      "input": "Viết giúp mình một hàm Python sắp xếp danh sách",
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Dưới đây là một hàm Python đơn giản để sắp xếp một danh sách:\n\n```python\ndef sort_list(input_list):\n    return sorted(input_list)\n\n# Ví dụ sử dụng\nmy_list = [5, 2, 9, 1, 5, 6]\nsorted_list = sort_list(my_list)\nprint(sorted_list)  # Kết quả: [1, 2, 5, 5, 6, 9]\n```\n\nHàm `sort_list` nhận vào một danh sách và trả về danh sách đã được sắp xếp theo thứ tự tăng dần. Bạn có thể thay đổi `sorted(input_list)` thành `input_list.sort()` nếu bạn muốn sắp xếp danh sách tại chỗ.",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G06_multi_clarify_then_fill",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Turn 1 thiếu handle → clarify, turn 2 bổ sung → map elonmusk và gọi timeline."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Lấy 5 tweet mới nhất giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Của Elon Musk nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 5
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "elonmusk",
+            "items": [
+              {
+                "title": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with",
+                "summary": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with superintelligence…",
+                "url": "https://x.com/elonmusk/status/2082273427315171520",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 01:14:06 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1610,
+                  "views": "504391"
+                }
+              },
+              {
+                "title": "We’re sending a ship out to recover Starship",
+                "summary": "We’re sending a ship out to recover Starship",
+                "url": "https://x.com/elonmusk/status/2082244164197183805",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:49 +0000 2026",
+                "metrics": {
+                  "favorites": 33180,
+                  "retweets": 3454,
+                  "views": "2844685"
+                }
+              },
+              {
+                "title": "Landing videos of Starship",
+                "summary": "Landing videos of Starship",
+                "url": "https://x.com/elonmusk/status/2082244044261064874",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:21 +0000 2026",
+                "metrics": {
+                  "favorites": 10493,
+                  "retweets": 1356,
+                  "views": "1750409"
+                }
+              },
+              {
+                "title": "Stayin’ Alive",
+                "summary": "Stayin’ Alive",
+                "url": "https://x.com/elonmusk/status/2082243900719460745",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:16:46 +0000 2026",
+                "metrics": {
+                  "favorites": 16276,
+                  "retweets": 1837,
+                  "views": "1801602"
+                }
+              },
+              {
+                "title": "https://t.co/XneE327cx9",
+                "summary": "https://t.co/XneE327cx9",
+                "url": "https://x.com/elonmusk/status/2082243743013614012",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:16:09 +0000 2026",
+                "metrics": {
+                  "favorites": 31256,
+                  "retweets": 5058,
+                  "views": "2847350"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G07_multi_carryover_timeframe",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Turn 1 dùng timeframe=week, turn 2 đổi sang tuần trước → carryover timeframe=week."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tin công nghệ trong tuần này"
+        },
+        {
+          "role": "user",
+          "content": "Thay đổi sang tuần trước"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "tin công nghệ",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Tin công nghệ",
+              "timeframe": "week",
+              "max_results": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_arg_value",
+        "failures": [
+          "topic: expected 'news', got None"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "Tin công nghệ",
+            "timeframe": "week",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "Tin công nghệ",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "tin công nghệ",
+                "url": "https://mekongasean.vn/tag/tin-cong-nghe-89069.tag",
+                "source": "mekongasean.vn",
+                "summary": "Title: tin công nghệ\n'Mở ra cơ hội lớn để Hà Nội bứt phá, phát triển xứng tầm hơn'. Chủ tịch Quốc hội: Sớm xy dựng Luật Đô thị đặc biệt cho TP HCM. # Mekong ASEAN. # Tag. # #tin công nghệ. Tin công nghệ tuần qua: UAV giao hàng tại TP HCM, xAI gọi vốn 20 tỷ USD. Những thông tin công nghệ nổi bật trong tuần (từ ngày 5 - 11/1/2026) gồm TP HCM thử nghiệm giao hàng UAV, xAI gọi vốn 20 tỷ USD, Intel ra mắt chip AI thế hệ mới và Indonesia chặn Grok. Tin công nghệ tuần qua: Samsung ra smartphone gập ba, K+ dừng phát sóng tại Việt Nam. ### Tin công nghệ tuần qua: Samsung ra smartphone gập ba, K+ dừng phát sóng tại Việt Nam. Những thông tin công nghệ nổi bật trong tuần (từ ngày 1-7/12) gồm ByteDance ra mắt trợ lý AI mới, Samsung trình làng điện thoại gập ba Galaxy Z TriFold và thông báo K+ ngừng phát sóng từ năm 2026. Tin công nghệ tuần qua: iPhone sắp có ốp lưng cảm ứng, Vivo X300 Series về Việt Nam. ### Tin công nghệ tuần qua: iPhone sắp có ốp lưng cảm ứng, Vivo X300 Series về Việt Nam. Những thông tin công nghệ nổi bật trong tuần (từ ngày 17-23/11) gồm Google ra mắt mô hình AI Gemini 3, iPhone sắp có ốp lưng tích hợp cảm ứng, Vivo giới thiệu dòng X300 Series tại Việt Nam.",
+                "score": 0.798643
+              },
+              {
+                "title": "Tin tức công nghệ, thông tin công nghệ mới",
+                "url": "https://www.techz.vn/C/tin-tuc-cong-nghe",
+                "source": "techz.vn",
+                "summary": "Title: Tin tức công nghệ, thông tin công nghệ mới\n### Công nghệ. ### Z - Xe. ### Z - Đánh giá. * Review Thiết bị nghe nhìn. * Review Thiết bị công nghệ. ### Z - Enews. ### Khoa học. ### Thể thao. ## Smart Phone - Điện thoại. #### Thông cáo. #### Tin tức công nghệ. #### Điện thoại.",
+                "score": 0.6934942
+              },
+              {
+                "title": "Tin tức công nghệ, thông tin công nghệ mới",
+                "url": "https://www.techz.vn/C/tin-tuc-cong-nghe-65",
+                "source": "techz.vn",
+                "summary": "### Công nghệ\n\n Smart Phone - Điện thoại\n Nhịp sống số\n Tư vấn A-Z\n Tablet - Laptop - Máy tính\n Camera - Nghe nhìn\n Thiết bị công nghệ\n Thủ thuật công nghệ\n eSport\n\n### Z - Xe\n\n Ô tô\n Xe máy\n Supercar - Siêu xe\n Kinh nghiệm cầm lái\n\n### Z - Đánh giá\n\n Review Smartphone\n Review Tablet - Laptop\n Review Thiết bị nghe nhìn\n Review Thiết bị công nghệ\n Review Xe\n\n### Z - Enews\n\n Đời sống\n Giải trí\n Thế giới\n Phong cách\n\n### Khoa học\n\n Khám phá mới\n Khoa học thưởng thức\n Hàng không - Vũ trụ [...] ### Thể thao\n\n Việt Nam\n Quốc tế\n Chuyển nhượng\n Trực tiếp\n\n## Smart Phone - Điện thoại\n\n Thông cáo\n Tin tức công nghệ\n Điện thoại\n\n#### Thông cáo\n\n#### Tin tức công nghệ\n\n#### Điện thoại\n\n[](\n\n### \n\n57 năm trước",
+                "score": 0.68318754
+              },
+              {
+                "title": "công nghệ thông tin - công nghệ thông tin",
+                "url": "https://tapchicongthuong.vn/hashtag/cong-nghe-thong-tin-215.htm",
+                "source": "tapchicongthuong.vn",
+                "summary": "Title: công nghệ thông tin - công nghệ thông tin\n# công nghệ thông tin. Sự phù hợp của hệ thống thông tin kế toán với yêu cầu lập và trình bày báo cáo tài chính theo VAS trong các doanh nghiệp vừa và nhỏ. Chuyển đổi số “Chìa khóa” nâng cao năng suất ngành dệt may Việt Nam. ### Gỡ vướng cho dự án công nghệ thông tin sử dụng vốn ngân sách. Đà Nẵng: Hơn 100 sinh viên công nghệ thông tin hỗ trợ vận hành bộ máy chính quyền 2 cấp tại các xã, phường. Từ 18-25/8/2025, hơn 100 sinh viên tình nguyện ngành công nghệ thông tin từ các trường đại học trên địa bàn thành phố Đà Nẵng tham gia hỗ trợ ứng dụng công nghệ thông tin, chuyển đổi số trong vận hành bộ máy chính quyền 2 cấp tại 44 phường, xã của địa phương. Hai nhà máy AI (AI Factory) do Tập đoàn FPT phát triển đã chính thức lọt TOP500 các siêu máy tính mạnh nhất thế giới, khẳng định năng lực vượt trội của Tập đoàn FPT trong lĩnh vực trí tuệ nhân tạo (AI) và điện toán đám mây (Cloud). Để hiện thực hóa những giấc mơ lớn trong lĩnh vực y tế, Chủ tịch Tập đoàn FPT Trương Gia Bình cho rằng, Việt Nam cần tập trung vào ba trụ cột chính: cơ chế, đổi mới sáng tạo và hợp tác công - tư. Ngân hàng TMCP Việt Nam Thịnh Vượng (VPBank) tiếp tục phối hợp cùng Amazon Web Services (AWS) khởi động sân chơi công nghệ VPBank Technology Hackathon mùa 2, nhằm tìm kiếm và phát triển những tài năng nổi bật trong lĩnh vực Công nghệ thông tin và Khoa học dữ liệu. Xác định đơn giá nhân công trong quản lý chi phí đầu tư ứng dụng công nghệ thông tin. ### Xác định đơn giá nhân công trong quản lý chi phí đầu tư ứng dụng công nghệ thông tin. Ngày 11/3, UBND tỉnh Bắc Giang và Tập đoàn FPT ký kết Bản ghi nhớ hợp tác nhằm thúc đẩy sự phát triển toàn diện trong lĩnh vực công nghiệp bán dẫn, khoa học - công nghệ, giáo dục - đào tạo, đổi mới sáng tạo và chuyển đổi số.",
+                "score": 0.62742686
+              },
+              {
+                "title": "công nghệ thông tin - công nghệ thông tin",
+                "url": "https://tapchicongthuong.vn/hashtag/cong-nghe-thong-tin-215/page-2",
+                "source": "tapchicongthuong.vn",
+                "summary": "Title: công nghệ thông tin - công nghệ thông tin\n### Doanh nghiệp. ### Truyền thống Công Thương. # công nghệ thông tin. EVNHANOI tiên phong ứng dụng công nghệ số vào công tác kinh doanh và dịch vụ khách hàng. Máy tính Thánh Gióng hướng tới doanh nghiệp khoa học công nghệ. Tội phạm công nghệ cao lĩnh vực tài chính ngân hàng trong bối cảnh cách mạng công nghiệp 4.0: Thực trạng và giải pháp. ### Tội phạm công nghệ cao lĩnh vực tài chính ngân hàng trong bối cảnh cách mạng công nghiệp 4.0: Thực trạng và giải pháp. Ứng dụng UAV kết hợp với công nghệ Lidar là một bước tiến quan trọng đang được Truyền tải điện Bình Thuận (thuộc Công ty Truyền tải điện 3) chú trọng triển khai thực hiện nhằm tối ưu hóa giải pháp nâng cao hiệu quả trong quản lý vận hành và tăng độ tin cậy cung cấp điện của hệ thống lưới truyền tải điện Quốc gia. Lần đầu tiên tham gia Giải thưởng VIFOTEC, Máy tính Thánh Gióng đã “rinh” giải khuyến khích cho sản phẩm máy vi tính bảo vệ dữ liệu theo công nghệ NAND – TG800. Quý I/2024, doanh thu công nghiệp công nghệ thông tin đạt gần 36,3 tỷ USD. Quý I/2024, doanh thu công nghiệp công nghệ thông tin (CNTT) đạt gần 36,3 tỷ USD, tăng 17,7% so với cùng kỳ; xuất khẩu sản phẩm CNTT đạt 31 tỷ USD, tăng 17%... Công ty CP Truyền thông và Máy tính Thánh Gióng vừa tài trợ toàn bộ máy vi tính sử dụng trong đợt Chung kết Kỳ thi Lập trình sinh viên quốc tế ICPC Châu Á – Thái Bình Dương (The 2024 ICPC Asia Pacific Championship). Công ty CP Truyền thông và Máy tính Thánh Gióng vừa là một trong 50 doanh nghiệp xuất sắc, tiêu biểu, sáng tạo cả nước được trao cúp vàng trong khuôn khổ Diễn đàn xúc tiến thương mại Việt Nam – Hoa Kỳ. Câu lạc bộ Nhà báo Khoa học và Công nghệ Việt Nam vừa công bố kết quả cuộc bình chọn 10 sự kiện khoa học và công nghệ nổi bật năm 2023.",
+                "score": 0.6018984
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G08_multi_correction_handle",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Turn 1 sai handle → turn 2 correction → phải dùng billgates, không phải sama."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tweet của Sam Altman"
+        },
+        {
+          "role": "user",
+          "content": "Không phải Sam, là Bill Gates"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "billgates"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "BillGates",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "BillGates",
+            "limit": 5
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "BillGates",
+            "items": [
+              {
+                "title": "Thank you for the warm welcome, @ncbn. It’s exciting to witness Andhra Pradesh’s growth being accelerated through AI, te",
+                "summary": "Thank you for the warm welcome, @ncbn. It’s exciting to witness Andhra Pradesh’s growth being accelerated through AI, technology, and innovations across health, agriculture &amp; education.",
+                "url": "https://x.com/BillGates/status/2023509972714496206",
+                "source": "@BillGates",
+                "date": "Mon Feb 16 21:29:07 +0000 2026",
+                "metrics": {
+                  "favorites": 13205,
+                  "retweets": 2464,
+                  "views": "1493557"
+                }
+              },
+              {
+                "title": "I’m deeply sad to learn of the passing of Dr. Bill Foege. Bill was a towering figure in global health—a man who saved th",
+                "summary": "I’m deeply sad to learn of the passing of Dr. Bill Foege. Bill was a towering figure in global health—a man who saved the lives of literally hundreds of millions of people. He was also a friend and mentor who gave me a deep grounding in the history of global health and inspired me with his conviction that the world could do more to alleviate suffering.​\n\nBill and I often talked together about the future of global health. The legacy of his career is that many of the remarkable developments to come will have his imprint all over them. ​https://t.co/tDn7YvtkdC",
+                "url": "https://x.com/BillGates/status/2016281284478435702",
+                "source": "@BillGates",
+                "date": "Tue Jan 27 22:44:53 +0000 2026",
+                "metrics": {
+                  "favorites": 4128,
+                  "retweets": 871,
+                  "views": "1231009"
+                }
+              },
+              {
+                "title": ".@fervoenergy is creating energy that’s clean, affordable, reliable, and American-made. https://t.co/9eEKdZszvP",
+                "summary": ".@fervoenergy is creating energy that’s clean, affordable, reliable, and American-made. https://t.co/9eEKdZszvP",
+                "url": "https://x.com/BillGates/status/1964422434767224969",
+                "source": "@BillGates",
+                "date": "Sat Sep 06 20:16:20 +0000 2025",
+                "metrics": {
+                  "favorites": 6038,
+                  "retweets": 1755,
+                  "views": "1867692"
+                }
+              },
+              {
+                "title": "Learning how many kids were dying from diarrhea back in 1997—when I never worried about it with my own kids—led me to ge",
+                "summary": "Learning how many kids were dying from diarrhea back in 1997—when I never worried about it with my own kids—led me to get involved in global health. https://t.co/NYitqiRY38",
+                "url": "https://x.com/BillGates/status/1948167071684231344",
+                "source": "@BillGates",
+                "date": "Wed Jul 23 23:43:19 +0000 2025",
+                "metrics": {
+                  "favorites": 5195,
+                  "retweets": 1837,
+                  "views": "2790451"
+                }
+              },
+              {
+                "title": "Thanks to vaccines, fewer children are dying from preventable diseases around the world. Cutting funding for them would ",
+                "summary": "Thanks to vaccines, fewer children are dying from preventable diseases around the world. Cutting funding for them would reverse that progress and put millions of children in danger. https://t.co/UF7IaASepq",
+                "url": "https://x.com/BillGates/status/1943794047988249030",
+                "source": "@BillGates",
+                "date": "Fri Jul 11 22:06:29 +0000 2025",
+                "metrics": {
+                  "favorites": 5319,
+                  "retweets": 1650,
+                  "views": "1323261"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G09_multi_clarify_then_url",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Turn 1 thiếu URL → clarify, turn 2 cung cấp URL → gọi fetch."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt bài viết này hộ mình"
+        },
+        {
+          "role": "user",
+          "content": "https://openai.com/blog/gpt-5"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/blog/gpt-5"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/blog/gpt-5"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://openai.com/blog/gpt-5"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://openai.com/blog/gpt-5",
+            "items": [
+              {
+                "title": "OpenAI",
+                "url": "https://openai.com/blog/gpt-5",
+                "source": "openai.com",
+                "summary": "OpenAI\n\n# 404\n\nThe index rests now\n\nQuiet shelves hold their places\n\nChoose another book\n\nby [gpt-5.6-sol(opens in a new window)](https://chatgpt.com/?model=gpt-5.6-sol&openaicom-did=7a141251-4857-4d8f-b647-2185b2604f77&openaicom_referred=true)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G10_multi_switch_tool",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Turn 1 cần tool, turn 2 đổi yêu cầu thành tóm tắt → không cần gọi tool mới, dùng kết quả đã có."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tin AI hôm nay"
+        },
+        {
+          "role": "user",
+          "content": "Thôi, hãy tóm tắt giúp mình"
+        }
+      ],
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Tin AI hôm nay",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": "unexpected_tool_call",
+        "failure_type": "unnecessary_tool",
+        "failures": [
+          "expected no tool call"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "Tin AI hôm nay",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "Tin AI hôm nay",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "Điểm tin thị trường hôm nay: Vốn hóa Apple lần đầu vượt mốc 5 nghìn tỷ USD, lợi nhuận Q2 của SK Hynix tăng vọt 557%",
+                "url": "https://www.tradingkey.com/vn/analysis/stocks/chung-khoan-my/262059792-us-oil-apple-skhy-nvda-skhynix-q2-tradingkey",
+                "source": "tradingkey.com",
+                "summary": "Amazon （AMZN） đang cải tổ toàn diện chiến lược AI của mình, loại bỏ hầu hết các mô hình chủ lực và đặt cược vào Nghiên cứu Mô hình Tiên phong (FMR). Theo các báo cáo truyền thông, Amazon đang tiến hành cải tổ toàn diện chiến lược AI của mình, loại bỏ dần hầu hết các mô hình nội bộ, tái cấu trúc các đội ngũ và hướng các kỹ sư tập trung vào một chiến lược mới nhằm tiên phong trong các lĩnh vực tiên tiến — Nghiên cứu Mô hình Tiên phong (FMR). Các nguồn tin thn cận tiết lộ rằng Amazon đang khai tử [...] Apple có kế hoạch thm nhập thị trường nhà thông minh toàn cầu, lấy trợ lý AI Siri làm cốt lõi. Một đối thủ nặng ký đang bước vào đấu trường nhà thông minh. Nhà phn tích Mark Gurman của Apple báo cáo rằng Apple đang chuẩn bị cho một đợt thúc đẩy mạnh mẽ vào thị trường nhà thông minh toàn cầu, với thiết bị trung tm nhà thông minh được xy dựng xoay quanh trợ lý AI Siri hoàn toàn mới làm cốt lõi. Theo các nguồn tin thn cận, Apple cũng lên kế hoạch phát hành một đầu thu truyền hình TV mới và một loa [...] tradingkey.logo\n\nTìm kiếm\n\nThị trường\n\nDanh sách theo dõi\n\nTin tức\n\nPhn tích\n\nCông cụ\n\nMáy quét cổ phiếu\n\n\n\nQuét để Tải xuống\n\nMột điểm số quyền lực. Quyết định đầu tư thông minh hơn.\n\n\n\nTradingKey\n\nTác giảJay Qian\n\n29 Th07 2026 00:54\n\nPodcast AI\n\nfacebooktwitterlinkedin\n\nXem tất cả bình luận（0）\n\n",
+                "score": 0.6271529
+              },
+              {
+                "title": "Tin tức thời tiết hôm nay 29/7/2026: Nhiều nơi tiếp tục mưa to và dông",
+                "url": "https://nongnghiepmoitruong.vn/tin-tuc-thoi-tiet-hom-nay-29-7-2026-nhieu-noi-tiep-tuc-mua-to-va-dong-d823610.html",
+                "source": "nongnghiepmoitruong.vn",
+                "summary": "Lm Đồng ghi nhận 84 người nhập viện nghi ngộ độc thực phẩm sau khi ăn bánh mì tại xã Nam Ban Lm Hà, 39 người đã xuất viện, không có trường hợp trở nặng.\n Khoa học công nghệ thúc đẩy ứng dụng AI trong báo chí\n\n  Khoa học công nghệ thúc đẩy ứng dụng AI trong báo chí\n\n  Đời sống  28/07/2026 - 18:58 [...] Sở Văn hóa, Thể thao và Du lịch phối hợp với Sở Khoa học và Công nghệ tại Điện Biên tập huấn ứng dụng AI cho 80 học viên cơ quan báo chí, truyền thông.\n Ca phẫu thuật 'kép' cứu sản phụ mang khối u lớn tại đảo Ngọc\n\n  Ca phẫu thuật 'kép' cứu sản phụ mang khối u lớn tại đảo Ngọc\n\n  Đời sống  28/07/2026 - 18:54 [...] Khu vực Bắc Trung Bộ (từ Thanh Hóa - Huế), tin tức thời tiết hôm nay sẽ có my, có mưa rào và dông rải rác, cục bộ có nơi mưa to. Phía Bắc gió nhẹ, phía Nam gió ty nam cấp 2-3. Trong mưa dông có thể xảy ra lốc, sét, mưa đá và gió giật mạnh. Nhiệt độ thấp nhất từ 24-27 độ C. Nhiệt độ cao nhất từ 31-34 độ C.",
+                "score": 0.5441965
+              },
+              {
+                "title": "Cramer nhận thấy dấu hiệu bong bóng dot-com khi phố Wall rút khỏi cổ phiếu AI để tìm sự an toàn",
+                "url": "https://vn.beincrypto.com/cramer-warns-ai-stocks-dot-com",
+                "source": "vn.beincrypto.com",
+                "summary": "Thời điểm hiện tại khá nhạy cảm. Seagate vừa công bố kết quả kinh doanh vượt kỳ vọng sau phiên giao dịch ngày thứ Ba. Cục Dự trữ Liên bang Mỹ cũng sẽ công bố quyết định về lãi suất trong ngày hôm nay. Cả hai sự kiện lớn này đều có thể ảnh hưởng đến nhóm cổ phiếu trung tâm dữ liệu. Trong thời gian tới, nhà đầu tư sẽ nhận thấy liệu nhóm này có ổn định trở lại, hay dòng tiền sẽ tiếp tục đổ về các cổ phiếu mà Cramer cho là “có vẻ nhàm chán nhưng an toàn”. [...] Làn sóng giảm giá mạnh nhất lại diễn ra ở thị trường châu Á. Chỉ số KOSPI Hàn Quốc đã mất hơn 10% trong tuần này. SK Hynix và Samsung Electronics đồng loạt giảm theo các đối thủ Mỹ. Những khó khăn trong chuỗi cung ứng AI đang là nguyên nhân lớn khiến thị trường rơi vào trạng thái “gấu”.\n\n## Cramer gọi đó là sự mở rộng, không phải sụp đổ [...] Xu hướng này phản ánh trực tiếp trên bảng điện. Giá các cổ phiếu Coca-Cola, PepsiCo và Walmart đều tăng mạnh. Chỉ số Dow Jones Industrial Average tăng trong khi Nasdaq Composite lại đi xuống. Nhà quản lý quỹ Steve Eisman cũng đã chỉ ra sự phân hóa này và cảnh báo thị trường ngày nay đang vận hành như một “kèo AI” tập trung duy nhất.",
+                "score": 0.4296453
+              },
+              {
+                "title": "Áp thấp nhiệt đới vào Biển Đông",
+                "url": "https://hatinh.gov.vn/vi/bai-viet/ap-thap-nhiet-doi-vao-bien-dong",
+                "source": "hatinh.gov.vn",
+                "summary": "#### Cấm nhập khẩu thuốc lá điện tử và hàng hóa từ lao động cưỡng bức\n\n24/07/2026\n\nÁp thấp nhiệt đới có khả năng mạnh lên thành bão trong 24 giờ tới\n\n#### Áp thấp nhiệt đới có khả năng mạnh lên thành bão trong 24 giờ tới\n\n23/07/2026\n\nHà Nội nghiên cứu mô hình khu dịch vụ giải trí đêm có kiểm soát\n\n#### Hà Nội nghiên cứu mô hình khu dịch vụ giải trí đêm có kiểm soát\n\n23/07/2026\n\nHà Tĩnh\n\n## Hỏi đáp AI\n\nTra cứu tin bài và văn bản",
+                "score": 0.3941782
+              },
+              {
+                "title": "Giá vàng hôm nay 28/7: Dừng lao dốc, chờ tín hiệu phục hồi",
+                "url": "https://vietnamfinance.vn/gia-vang-hom-nay-28-7-dung-lao-doc-cho-tin-hieu-phuc-hoi-d148258.html",
+                "source": "vietnamfinance.vn",
+                "summary": "Tin khác\n\n    PNJ mua lại 5.900 tỷ đồng trang sức chỉ trong 20 ngày\n\n## PNJ mua lại 5.900 tỷ đồng trang sức chỉ trong 20 ngày\n\n(VNF) - PNJ điều chỉnh chính sách thu đổi sau làn sóng bán lại trang sức tăng đột biến.\n\nVincom Retail củng cố nội lực, tăng tốc trong kỷ nguyên bán lẻ mới\n\n### Vincom Retail củng cố nội lực, tăng tốc trong kỷ nguyên bán lẻ mới\n\nVingroup tăng tốc đào tạo 20.000 nhn tài AI thực chiến\n\n### Vingroup tăng tốc đào tạo 20.000 nhn tài AI thực chiến [...] Vincom Retail củng cố nội lực, tăng tốc trong kỷ nguyên bán lẻ mới\n\n### Vincom Retail củng cố nội lực, tăng tốc trong kỷ nguyên bán lẻ mới\n\nVingroup tăng tốc đào tạo 20.000 nhn tài AI thực chiến\n\n### Vingroup tăng tốc đào tạo 20.000 nhn tài AI thực chiến\n\nVừa tăng trưởng, vừa trả cổ tức: Lợi thế cạnh tranh của Masan Consumer\n\n### Vừa tăng trưởng, vừa trả cổ tức: Lợi thế cạnh tranh của Masan Consumer\n\nGiá trần phát điện nhiệt điện khí tăng lên hơn 3.410 đồng/kWh",
+                "score": 0.37100044
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

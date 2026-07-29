@@ -1,0 +1,165 @@
+{
+  "transcript_id": "v1_openrouter_20260729T113005",
+  "version": "v1",
+  "artifact_version": "v1+p3d3210359826+tef65c54a64f7",
+  "prompt_hash": "3d32103598262333054495ba5800652899a61fe30f7a115f2c2df852423b2b9d",
+  "tools_hash": "ef65c54a64f7905481b3e26b55d4144a6251f740610d47109c907e54afcfa038",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "prompt": "\"Tweet mới nhất của Sam Altman là gì?\"\t",
+  "result": {
+    "status": "answered",
+    "assistant_text": "Tweet mới nhất của Sam Altman là:\n\n- **Nội dung**: \"wrong\"\n- **Ngày**: 27 tháng 7 năm 2026\n- **Liên kết**: [Xem tweet](https://x.com/sama/status/2081832600591892712)\n- **Lượt thích**: 11,185\n- **Lượt retweet**: 280\n- **Lượt xem**: 2,147,021\n\nNếu bạn cần thêm thông tin, hãy cho tôi biết!",
+    "rounds": [
+      {
+        "round": 1,
+        "assistant_text": null,
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 1
+            }
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 1
+            },
+            "result": {
+              "tool": "get_user_tweets",
+              "screenname": "sama",
+              "items": [
+                {
+                  "title": "wrong",
+                  "summary": "wrong",
+                  "url": "https://x.com/sama/status/2081832600591892712",
+                  "source": "@sama",
+                  "date": "Mon Jul 27 20:02:25 +0000 2026",
+                  "metrics": {
+                    "favorites": 11185,
+                    "retweets": 280,
+                    "views": "2147021"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "assistant_text": "Tweet mới nhất của Sam Altman là:\n\n- **Nội dung**: \"wrong\"\n- **Ngày**: 27 tháng 7 năm 2026\n- **Liên kết**: [Xem tweet](https://x.com/sama/status/2081832600591892712)\n- **Lượt thích**: 11,185\n- **Lượt retweet**: 280\n- **Lượt xem**: 2,147,021\n\nNếu bạn cần thêm thông tin, hãy cho tôi biết!",
+        "tool_calls": [],
+        "tool_results": []
+      }
+    ],
+    "tool_events": [
+      {
+        "tool": "timeline",
+        "args": {
+          "screenname": "sama",
+          "limit": 1
+        },
+        "result": {
+          "tool": "get_user_tweets",
+          "screenname": "sama",
+          "items": [
+            {
+              "title": "wrong",
+              "summary": "wrong",
+              "url": "https://x.com/sama/status/2081832600591892712",
+              "source": "@sama",
+              "date": "Mon Jul 27 20:02:25 +0000 2026",
+              "metrics": {
+                "favorites": 11185,
+                "retweets": 280,
+                "views": "2147021"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "assistant_text": null,
+      "tool_calls": [
+        {
+          "name": "timeline",
+          "args": {
+            "screenname": "sama",
+            "limit": 1
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "sama",
+            "limit": 1
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "sama",
+            "items": [
+              {
+                "title": "wrong",
+                "summary": "wrong",
+                "url": "https://x.com/sama/status/2081832600591892712",
+                "source": "@sama",
+                "date": "Mon Jul 27 20:02:25 +0000 2026",
+                "metrics": {
+                  "favorites": 11185,
+                  "retweets": 280,
+                  "views": "2147021"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "assistant_text": "Tweet mới nhất của Sam Altman là:\n\n- **Nội dung**: \"wrong\"\n- **Ngày**: 27 tháng 7 năm 2026\n- **Liên kết**: [Xem tweet](https://x.com/sama/status/2081832600591892712)\n- **Lượt thích**: 11,185\n- **Lượt retweet**: 280\n- **Lượt xem**: 2,147,021\n\nNếu bạn cần thêm thông tin, hãy cho tôi biết!",
+      "tool_calls": [],
+      "tool_results": []
+    }
+  ],
+  "tool_events": [
+    {
+      "tool": "timeline",
+      "args": {
+        "screenname": "sama",
+        "limit": 1
+      },
+      "result": {
+        "tool": "get_user_tweets",
+        "screenname": "sama",
+        "items": [
+          {
+            "title": "wrong",
+            "summary": "wrong",
+            "url": "https://x.com/sama/status/2081832600591892712",
+            "source": "@sama",
+            "date": "Mon Jul 27 20:02:25 +0000 2026",
+            "metrics": {
+              "favorites": 11185,
+              "retweets": 280,
+              "views": "2147021"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "updated_at": "2026-07-29T11:30:05"
+}

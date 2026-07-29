@@ -116,3 +116,23 @@ tools:
         max_pages: {type: integer, default: 5, description: "Số trang"}
         max_chars: {type: integer, default: 8000, description: "Số ký tự"}
       required: [arxiv_url]
+
+  - name: summarize
+    description: "Tóm tắt danh sách các item thành markdown ngắn gọn. Dùng khi user yêu cầu tổng hợp, tóm tắt nội dung đã thu thập. Không dùng khi user muốn dữ liệu thô — dùng format thay vì summarize."
+    parameters:
+      type: object
+      properties:
+        items:
+          type: array
+          default: []
+          description: "Danh sách item có title, url, source, summary"
+          items:
+            type: object
+            properties:
+              title: {type: string}
+              url: {type: string}
+              source: {type: string}
+              summary: {type: string}
+        max_items: {type: integer, default: 5, description: "Số item tối đa đưa vào tóm tắt"}
+        style: {type: string, enum: [brief, bullet, numbered], default: "brief", description: "Kiểu trình bày"}
+      required: [items]

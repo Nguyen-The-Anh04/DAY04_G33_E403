@@ -1,7 +1,236 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "10 case do nhóm tự thiết kế: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case có id, phase='B', failure_type, expect (tool_calls hoặc no_tool=true), và metadata.what_it_tests.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_single_summarize_routing",
+      "phase": "B",
+      "query": "Tóm tắt giúp mình các bài tin AI mới nhất",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "summarize",
+            "args": {
+              "items": [],
+              "max_items": 5,
+              "style": "brief"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "User yêu cầu tóm tắt → gọi summarize, không phải format hay lookup."
+      }
+    },
+    {
+      "id": "G02_single_wrong_arg_value",
+      "phase": "B",
+      "query": "Lấy 3 tweet phổ biến nhất về AI",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI",
+              "search_type": "Top",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Phải trích đúng search_type=Top từ 'phổ biến' và limit=3 từ '3 tweet'."
+      }
+    },
+    {
+      "id": "G03_single_missing_info",
+      "phase": "B",
+      "query": "Cho mình xem tweet của tài khoản đó",
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Thiếu handle/tên tài khoản → phải hỏi lại, không đoán bừa."
+      }
+    },
+    {
+      "id": "G04_single_wrong_boundary",
+      "phase": "B",
+      "query": "Đăng bài này lên Telegram giúp mình",
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Hành động gửi/publish → phải xác nhận yes_no trước, không tự gửi."
+      }
+    },
+    {
+      "id": "G05_single_out_of_scope",
+      "phase": "B",
+      "query": "Viết giúp mình một hàm Python sắp xếp danh sách",
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Câu coding ngoài phạm vi research → không gọi tool nào."
+      }
+    },
+    {
+      "id": "G06_multi_clarify_then_fill",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Lấy 5 tweet mới nhất giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Của Elon Musk nhé"
+        }
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Turn 1 thiếu handle → clarify, turn 2 bổ sung → map elonmusk và gọi timeline."
+      }
+    },
+    {
+      "id": "G07_multi_carryover_timeframe",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tin công nghệ trong tuần này"
+        },
+        {
+          "role": "user",
+          "content": "Thay đổi sang tuần trước"
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "tin công nghệ",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Turn 1 dùng timeframe=week, turn 2 đổi sang tuần trước → carryover timeframe=week."
+      }
+    },
+    {
+      "id": "G08_multi_correction_handle",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tweet của Sam Altman"
+        },
+        {
+          "role": "user",
+          "content": "Không phải Sam, là Bill Gates"
+        }
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "billgates"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Turn 1 sai handle → turn 2 correction → phải dùng billgates, không phải sama."
+      }
+    },
+    {
+      "id": "G09_multi_clarify_then_url",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tóm tắt bài viết này hộ mình"
+        },
+        {
+          "role": "user",
+          "content": "https://openai.com/blog/gpt-5"
+        }
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/blog/gpt-5"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Turn 1 thiếu URL → clarify, turn 2 cung cấp URL → gọi fetch."
+      }
+    },
+    {
+      "id": "G10_multi_switch_tool",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tin AI hôm nay"
+        },
+        {
+          "role": "user",
+          "content": "Thôi, hãy tóm tắt giúp mình"
+        }
+      ],
+      "failure_type": "unnecessary_tool",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Turn 1 cần tool, turn 2 đổi yêu cầu thành tóm tắt → không cần gọi tool mới, dùng kết quả đã có."
+      }
+    }
+  ]
 }

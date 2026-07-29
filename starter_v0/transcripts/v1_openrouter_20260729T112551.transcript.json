@@ -1,0 +1,109 @@
+{
+  "transcript_id": "v1_openrouter_20260729T112551",
+  "version": "v1",
+  "artifact_version": "v1+p3d3210359826+tef65c54a64f7",
+  "prompt_hash": "3d32103598262333054495ba5800652899a61fe30f7a115f2c2df852423b2b9d",
+  "tools_hash": "ef65c54a64f7905481b3e26b55d4144a6251f740610d47109c907e54afcfa038",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "prompt": "tôi muốn hỏi ",
+  "result": {
+    "status": "waiting_for_user",
+    "assistant_text": "Bạn muốn hỏi điều gì?",
+    "rounds": [
+      {
+        "round": 1,
+        "assistant_text": null,
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn muốn hỏi điều gì?",
+              "response_type": "text"
+            }
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "clarify",
+            "args": {
+              "question": "Bạn muốn hỏi điều gì?",
+              "response_type": "text"
+            },
+            "result": {
+              "tool": "ask_user",
+              "question": "Bạn muốn hỏi điều gì?",
+              "response_type": "text",
+              "options": [],
+              "awaiting_user": true
+            }
+          }
+        ]
+      }
+    ],
+    "tool_events": [
+      {
+        "tool": "clarify",
+        "args": {
+          "question": "Bạn muốn hỏi điều gì?",
+          "response_type": "text"
+        },
+        "result": {
+          "tool": "ask_user",
+          "question": "Bạn muốn hỏi điều gì?",
+          "response_type": "text",
+          "options": [],
+          "awaiting_user": true
+        }
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "assistant_text": null,
+      "tool_calls": [
+        {
+          "name": "clarify",
+          "args": {
+            "question": "Bạn muốn hỏi điều gì?",
+            "response_type": "text"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn muốn hỏi điều gì?",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn muốn hỏi điều gì?",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    }
+  ],
+  "tool_events": [
+    {
+      "tool": "clarify",
+      "args": {
+        "question": "Bạn muốn hỏi điều gì?",
+        "response_type": "text"
+      },
+      "result": {
+        "tool": "ask_user",
+        "question": "Bạn muốn hỏi điều gì?",
+        "response_type": "text",
+        "options": [],
+        "awaiting_user": true
+      }
+    }
+  ],
+  "updated_at": "2026-07-29T11:25:51"
+}

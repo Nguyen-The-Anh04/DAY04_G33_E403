@@ -1,0 +1,277 @@
+{
+  "transcript_id": "v0_openrouter_20260729T122240",
+  "version": "v0",
+  "artifact_version": "v0+p3d3210359826+tef65c54a64f7",
+  "prompt_hash": "3d32103598262333054495ba5800652899a61fe30f7a115f2c2df852423b2b9d",
+  "tools_hash": "ef65c54a64f7905481b3e26b55d4144a6251f740610d47109c907e54afcfa038",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "prompt": "Tin công nghệ trong tuần này",
+  "result": {
+    "status": "answered",
+    "assistant_text": "Dưới đây là một số tin công nghệ nổi bật trong tuần này:\n\n1. **Cổ phiếu ngành công nghệ thông tin trước thách thức AI**  \n   Dự báo của Gartners cho thấy lĩnh vực dịch vụ công nghệ thông tin sẽ đạt 1.867 tỷ USD vào năm 2026 với tốc độ tăng trưởng 8,7%. Ngành CNTT vẫn còn dư địa tăng trưởng, nhưng sẽ thuộc về những doanh nghiệp có khả năng kết hợp công nghệ và dữ liệu để triển khai AI.  \n   [Đọc thêm](https://diendandoanhnghiep.vn/co-phieu-nganh-cong-nghe-thong-tin-truoc-thach-thuc-ai-10182420.html) - Diễn đàn Doanh nghiệp\n\n2. **Hàng công nghệ thông tin cũ nhập khẩu để gia công phải tái xuất toàn bộ**  \n   Cục Công nghiệp công nghệ thông tin đã có hướng dẫn về việc nhập khẩu và gia công hàng hóa công nghệ thông tin đã qua sử dụng. Các công đoạn gia công phải tuân thủ theo quy định của pháp luật.  \n   [Đọc thêm](https://thuehaiquan.tapchikinhtetaichinh.vn/hang-cong-nghe-thong-tin-cu-nhap-khau-de-gia-cong-phai-tai-xuat-toan-bo-162720.html) - Tạp chí Kinh tế Tài chính\n\n3. **Tạo đường băng để “đại bàng” công nghệ Việt cất cánh**  \n   Chính phủ cần giao cho doanh nghiệp Việt Nam những dự án lớn để thúc đẩy sự phát triển công nghệ. Các cường quốc công nghệ đều có những doanh nghiệp chủ lực trong các lĩnh vực chiến lược.  \n   [Đọc thêm](https://www.tinnhanhchungkhoan.vn/tao-duong-bang-de-dai-bang-cong-nghe-viet-cat-canh-post394533.html) - Tin nhanh Chứng khoán\n\n4. **Giáo viên kiêm nhiệm công nghệ thông tin được giảm tiết dạy**  \n   Theo quy định mới, giáo viên kiêm nhiệm công nghệ thông tin sẽ được giảm 3 tiết dạy/tuần nếu họ thực hiện nhiệm vụ quản trị công sở.  \n   [Đọc thêm](https://baochinhphu.vn/giao-vien-kiem-nhiem-cong-nghe-thong-tin-duoc-giam-tiet-day-102260727101414648.htm) - Báo Chính phủ\n\n5. **Muốn theo đuổi ngành Công nghệ thông tin không nên bỏ qua điều này**  \n   Ngành công nghệ thông tin đang mở ra nhiều cơ hội, nhưng cũng đặt ra yêu cầu cao hơn đối với nguồn nhân lực.  \n   [Đọc thêm](https://laodong.vn/video/muon-theo-duoi-nganh-cong-nghe-thong-tin-khong-nen-bo-qua-dieu-nay-1740367.ldo) - Lao động\n\nNếu bạn cần thêm thông tin chi tiết về bất kỳ bài viết nào, hãy cho tôi biết!",
+    "rounds": [
+      {
+        "round": 1,
+        "assistant_text": null,
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "tin công nghệ",
+              "topic": "news",
+              "timeframe": "week",
+              "max_results": 5
+            }
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "lookup",
+            "args": {
+              "query": "tin công nghệ",
+              "topic": "news",
+              "timeframe": "week",
+              "max_results": 5
+            },
+            "result": {
+              "tool": "web_search",
+              "query": "tin công nghệ",
+              "topic": "news",
+              "timeframe": "week",
+              "items": [
+                {
+                  "title": "Cổ phiếu ngành công nghệ thông tin trước thách thức AI",
+                  "url": "https://diendandoanhnghiep.vn/co-phieu-nganh-cong-nghe-thong-tin-truoc-thach-thuc-ai-10182420.html",
+                  "source": "diendandoanhnghiep.vn",
+                  "summary": "Theo dự báo mới nhất của Gartners, ước tính lĩnh vực dịch vụ công nghệ thông tin (CNTT) sẽ đạt 1.867 tỷ USD vào năm 2026 với tốc độ tăng trưởng 8,7%, và trở thành phn khúc lớn nhất trong tổng chi tiêu CNTT toàn cầu. [...] tiến liên tục ở mọi phòng ban. Vì vậy, ngành CNTT vẫn còn dư địa tăng trưởng, nhưng sẽ thuộc về những doanh nghiệp có khả năng kết hợp công nghệ, dữ liệu và hiểu biết ngành để triển khai AI ở quy mô thực tế. [...] Sở Khoa học và Công nghệ TP HCM vừa cấp Giấy chứng nhận Doanh nghiệp Công nghệ cao số 01/DNCNC cho GreenNode, đơn vị cung cấp hạ tầng AI Cloud hiệu suất cao thuộc hệ sinh thái số của VNG Group, đối tác đám my chính thức của NVIDIA.\n\nĐọc tiếp\n\nCổ phiếu ngành công nghệ thông tin: Dư địa tăng trưởng rộng trong 2026\n\n#### Cổ phiếu ngành công nghệ thông tin: Dư địa tăng trưởng rộng trong 2026\n\nHợp tác để thúc đẩy ngành công nghệ cao của Việt Nam",
+                  "score": 0.5082762
+                },
+                {
+                  "title": "Hàng công nghệ thông tin cũ nhập khẩu để gia công phải tái xuất toàn bộ",
+                  "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/hang-cong-nghe-thong-tin-cu-nhap-khau-de-gia-cong-phai-tai-xuat-toan-bo-162720.html",
+                  "source": "thuehaiquan.tapchikinhtetaichinh.vn",
+                  "summary": "Tuy nhiên, Cục Công nghiệp công nghệ thông tin lưu ý hoạt động gia công phải đúng bản chất, phạm vi theo Luật Thương mại năm 2005 và Thông tư số 26/2025/TT-BKHCN. Các công đoạn được thực hiện gồm thay thế linh kiện, lắp ráp, sửa chữa, phục hồi, nâng cấp chức năng hoặc làm mới sản phẩm để có tính năng, hình thức tương đương sản phẩm mới cùng chủng loại. [...] Cục Công nghiệp công nghệ thông tin (Bộ Khoa học và Công nghệ) vừa có Văn bản số 1529/CNCNTT-CL gửi Cục Hải quan, hướng dẫn việc nhập khẩu, gia công và tái xuất hàng hóa thuộc Danh mục sản phẩm công nghệ thông tin đã qua sử dụng cấm nhập khẩu. [...] Đối với trường hợp Công ty TNHH Luxshare-ICT (Việt Nam), doanh nghiệp được tiếp tục thực hiện hoạt động gia công, sửa chữa theo nội dung và thời hạn đã được cho phép tại Văn bản số 5544/BTTTT-CNICT ngày 11/11/2022.",
+                  "score": 0.4804549
+                },
+                {
+                  "title": "Tạo đường băng để “đại bàng” công nghệ Việt cất cánh  | Tin nhanh chứng khoán",
+                  "url": "https://www.tinnhanhchungkhoan.vn/tao-duong-bang-de-dai-bang-cong-nghe-viet-cat-canh-post394533.html",
+                  "source": "tinnhanhchungkhoan.vn",
+                  "summary": "Hầu hết các cường quốc công nghệ đều sở hữu những doanh nghiệp giữ vai trò \"quân chủ lực\" trong các lĩnh vực chiến lược. Trung Quốc có Huawei trong viễn thông và công nghệ số; Hàn Quốc có Samsung, LG trong điện tử, bán dẫn; Đài Loan có TSMC trong công nghiệp chip; Mỹ có NVIDIA, Microsoft, Google, hay SpaceX dẫn dắt các lĩnh vực trí tuệ nhân tạo (AI), điện toán đám mây và công nghệ không gian. [...] \"Chính phủ cần mạnh dạn giao cho doanh nghiệp Việt Nam những dự án lớn, những bài toán khó và những nhiệm vụ chiến lược. Chính áp lực từ các nhiệm vụ lớn sẽ giúp doanh nghiệp trưởng thành nhanh hơn, tích lũy kinh nghiệm và nâng cao năng lực công nghệ\", ông Khang nhấn mạnh. [...] Thủ tướng giao Bộ Khoa học và Công nghệ chủ trì hoàn thiện cơ chế, chính sách thúc đẩy đổi mới sáng tạo, phát triển khoa học, công nghệ, AI, chuyển đổi số và chuyển đổi xanh; đồng thời khuyến khích doanh nghiệp đầu tư cho nghiên cứu, phát triển và ứng dụng công nghệ mới.",
+                  "score": 0.42620277
+                },
+                {
+                  "title": "Giáo viên kiêm nhiệm công nghệ thông tin được giảm tiết dạy",
+                  "url": "https://baochinhphu.vn/giao-vien-kiem-nhiem-cong-nghe-thong-tin-duoc-giam-tiet-day-102260727101414648.htm",
+                  "source": "baochinhphu.vn",
+                  "summary": "Khoản 4 Điều 20 Thông tư số 20/2023/TT-BGDĐT ngày 30/10/2023 của Bộ trưởng Bộ Giáo dục và Đào tạo quy định vị trí việc làm công nghệ thông tin trong các cơ sở giáo dục phổ thông, trường dự bị đại học tiếp tục thực hiện theo các quy định hiện hành về ngạch, bậc, hạng chức danh nghề nghiệp viên chức và được xác định tương ứng với vị trí việc làm quản trị công sở cho đến khi có hướng dẫn mới. Theo đó, giáo viên kiêm nhiệm công nghệ thông tin là giáo viên được giao thực hiện nhiệm vụ của vị trí [...] Trường hợp giáo viên chỉ được giao quản lý, phụ trách phòng máy tính (phòng tin học) mà không thực hiện các nhiệm vụ của vị trí việc làm công nghệ thông tin (quản trị công sở) thì không thuộc đối tượng được giảm 3 tiết dạy/tuần theo quy định tại Thông tư số 05/2025/TT-BGDĐT. [...] Điều 11 Thông tư số 05/2025/TT-BGDĐT ngày 07/3/2025 của Bộ trưởng Bộ Giáo dục và Đào tạo quy định trường hợp nhà trường không bố trí được người làm việc ở vị trí việc làm này và phải phn công giáo viên kiêm nhiệm thì giáo viên kiêm nhiệm công tác công nghệ thông tin (bao gồm phụ trách phòng tin học) được giảm 3 tiết dạy/tuần.",
+                  "score": 0.4048609
+                },
+                {
+                  "title": "Muốn theo đuổi ngành Công nghệ thông tin không nên bỏ qua điều này",
+                  "url": "https://laodong.vn/video/muon-theo-duoi-nganh-cong-nghe-thong-tin-khong-nen-bo-qua-dieu-nay-1740367.ldo",
+                  "source": "laodong.vn",
+                  "summary": "This is a modal window.\n\nThe media could not be loaded, either because the server or network failed or because the format is not supported.\n\nBeginning of dialog window. Escape will cancel and close the window.\n\nEnd of dialog window.\n\nAdvertisement\n\nVideo tiếp theo\n\n# Muốn theo đuổi ngành Công nghệ thông tin không nên bỏ qua điều này\n\nHồng Nhung  Thứ bảy, 25/07/2026 07:12 (GMT+7)\n\n[](\n\nAI đang mở ra nhiều cơ hội nhưng cũng đặt ra yêu cầu cao hơn đối với nguồn nhn lực ngành Công nghệ thông tin. [...] AI Ngành công nghệ Tuyển sinh 2026\n\nBình luận:\n\nBạn nghĩ gì về nội dung này?\n\nBạn cần đăng nhập để gửi bình luận.\n\n Gửi bình luận\n\nNgành Công nghệ thông tin giữ sức hút trước làn sóng AI\n\n## Ngành Công nghệ thông tin giữ sức hút trước làn sóng AI\n\nĐiểm sàn ngành Công nghệ thông tin của Trường Đại học Công đoàn\n\n## Điểm sàn ngành Công nghệ thông tin của Trường Đại học Công đoàn\n\nNgành Công nghệ thông tin: Thêm trường công bố điểm sàn xét tuyển năm 2026",
+                  "score": 0.3996482
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "assistant_text": "Dưới đây là một số tin công nghệ nổi bật trong tuần này:\n\n1. **Cổ phiếu ngành công nghệ thông tin trước thách thức AI**  \n   Dự báo của Gartners cho thấy lĩnh vực dịch vụ công nghệ thông tin sẽ đạt 1.867 tỷ USD vào năm 2026 với tốc độ tăng trưởng 8,7%. Ngành CNTT vẫn còn dư địa tăng trưởng, nhưng sẽ thuộc về những doanh nghiệp có khả năng kết hợp công nghệ và dữ liệu để triển khai AI.  \n   [Đọc thêm](https://diendandoanhnghiep.vn/co-phieu-nganh-cong-nghe-thong-tin-truoc-thach-thuc-ai-10182420.html) - Diễn đàn Doanh nghiệp\n\n2. **Hàng công nghệ thông tin cũ nhập khẩu để gia công phải tái xuất toàn bộ**  \n   Cục Công nghiệp công nghệ thông tin đã có hướng dẫn về việc nhập khẩu và gia công hàng hóa công nghệ thông tin đã qua sử dụng. Các công đoạn gia công phải tuân thủ theo quy định của pháp luật.  \n   [Đọc thêm](https://thuehaiquan.tapchikinhtetaichinh.vn/hang-cong-nghe-thong-tin-cu-nhap-khau-de-gia-cong-phai-tai-xuat-toan-bo-162720.html) - Tạp chí Kinh tế Tài chính\n\n3. **Tạo đường băng để “đại bàng” công nghệ Việt cất cánh**  \n   Chính phủ cần giao cho doanh nghiệp Việt Nam những dự án lớn để thúc đẩy sự phát triển công nghệ. Các cường quốc công nghệ đều có những doanh nghiệp chủ lực trong các lĩnh vực chiến lược.  \n   [Đọc thêm](https://www.tinnhanhchungkhoan.vn/tao-duong-bang-de-dai-bang-cong-nghe-viet-cat-canh-post394533.html) - Tin nhanh Chứng khoán\n\n4. **Giáo viên kiêm nhiệm công nghệ thông tin được giảm tiết dạy**  \n   Theo quy định mới, giáo viên kiêm nhiệm công nghệ thông tin sẽ được giảm 3 tiết dạy/tuần nếu họ thực hiện nhiệm vụ quản trị công sở.  \n   [Đọc thêm](https://baochinhphu.vn/giao-vien-kiem-nhiem-cong-nghe-thong-tin-duoc-giam-tiet-day-102260727101414648.htm) - Báo Chính phủ\n\n5. **Muốn theo đuổi ngành Công nghệ thông tin không nên bỏ qua điều này**  \n   Ngành công nghệ thông tin đang mở ra nhiều cơ hội, nhưng cũng đặt ra yêu cầu cao hơn đối với nguồn nhân lực.  \n   [Đọc thêm](https://laodong.vn/video/muon-theo-duoi-nganh-cong-nghe-thong-tin-khong-nen-bo-qua-dieu-nay-1740367.ldo) - Lao động\n\nNếu bạn cần thêm thông tin chi tiết về bất kỳ bài viết nào, hãy cho tôi biết!",
+        "tool_calls": [],
+        "tool_results": []
+      }
+    ],
+    "tool_events": [
+      {
+        "tool": "lookup",
+        "args": {
+          "query": "tin công nghệ",
+          "topic": "news",
+          "timeframe": "week",
+          "max_results": 5
+        },
+        "result": {
+          "tool": "web_search",
+          "query": "tin công nghệ",
+          "topic": "news",
+          "timeframe": "week",
+          "items": [
+            {
+              "title": "Cổ phiếu ngành công nghệ thông tin trước thách thức AI",
+              "url": "https://diendandoanhnghiep.vn/co-phieu-nganh-cong-nghe-thong-tin-truoc-thach-thuc-ai-10182420.html",
+              "source": "diendandoanhnghiep.vn",
+              "summary": "Theo dự báo mới nhất của Gartners, ước tính lĩnh vực dịch vụ công nghệ thông tin (CNTT) sẽ đạt 1.867 tỷ USD vào năm 2026 với tốc độ tăng trưởng 8,7%, và trở thành phn khúc lớn nhất trong tổng chi tiêu CNTT toàn cầu. [...] tiến liên tục ở mọi phòng ban. Vì vậy, ngành CNTT vẫn còn dư địa tăng trưởng, nhưng sẽ thuộc về những doanh nghiệp có khả năng kết hợp công nghệ, dữ liệu và hiểu biết ngành để triển khai AI ở quy mô thực tế. [...] Sở Khoa học và Công nghệ TP HCM vừa cấp Giấy chứng nhận Doanh nghiệp Công nghệ cao số 01/DNCNC cho GreenNode, đơn vị cung cấp hạ tầng AI Cloud hiệu suất cao thuộc hệ sinh thái số của VNG Group, đối tác đám my chính thức của NVIDIA.\n\nĐọc tiếp\n\nCổ phiếu ngành công nghệ thông tin: Dư địa tăng trưởng rộng trong 2026\n\n#### Cổ phiếu ngành công nghệ thông tin: Dư địa tăng trưởng rộng trong 2026\n\nHợp tác để thúc đẩy ngành công nghệ cao của Việt Nam",
+              "score": 0.5082762
+            },
+            {
+              "title": "Hàng công nghệ thông tin cũ nhập khẩu để gia công phải tái xuất toàn bộ",
+              "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/hang-cong-nghe-thong-tin-cu-nhap-khau-de-gia-cong-phai-tai-xuat-toan-bo-162720.html",
+              "source": "thuehaiquan.tapchikinhtetaichinh.vn",
+              "summary": "Tuy nhiên, Cục Công nghiệp công nghệ thông tin lưu ý hoạt động gia công phải đúng bản chất, phạm vi theo Luật Thương mại năm 2005 và Thông tư số 26/2025/TT-BKHCN. Các công đoạn được thực hiện gồm thay thế linh kiện, lắp ráp, sửa chữa, phục hồi, nâng cấp chức năng hoặc làm mới sản phẩm để có tính năng, hình thức tương đương sản phẩm mới cùng chủng loại. [...] Cục Công nghiệp công nghệ thông tin (Bộ Khoa học và Công nghệ) vừa có Văn bản số 1529/CNCNTT-CL gửi Cục Hải quan, hướng dẫn việc nhập khẩu, gia công và tái xuất hàng hóa thuộc Danh mục sản phẩm công nghệ thông tin đã qua sử dụng cấm nhập khẩu. [...] Đối với trường hợp Công ty TNHH Luxshare-ICT (Việt Nam), doanh nghiệp được tiếp tục thực hiện hoạt động gia công, sửa chữa theo nội dung và thời hạn đã được cho phép tại Văn bản số 5544/BTTTT-CNICT ngày 11/11/2022.",
+              "score": 0.4804549
+            },
+            {
+              "title": "Tạo đường băng để “đại bàng” công nghệ Việt cất cánh  | Tin nhanh chứng khoán",
+              "url": "https://www.tinnhanhchungkhoan.vn/tao-duong-bang-de-dai-bang-cong-nghe-viet-cat-canh-post394533.html",
+              "source": "tinnhanhchungkhoan.vn",
+              "summary": "Hầu hết các cường quốc công nghệ đều sở hữu những doanh nghiệp giữ vai trò \"quân chủ lực\" trong các lĩnh vực chiến lược. Trung Quốc có Huawei trong viễn thông và công nghệ số; Hàn Quốc có Samsung, LG trong điện tử, bán dẫn; Đài Loan có TSMC trong công nghiệp chip; Mỹ có NVIDIA, Microsoft, Google, hay SpaceX dẫn dắt các lĩnh vực trí tuệ nhân tạo (AI), điện toán đám mây và công nghệ không gian. [...] \"Chính phủ cần mạnh dạn giao cho doanh nghiệp Việt Nam những dự án lớn, những bài toán khó và những nhiệm vụ chiến lược. Chính áp lực từ các nhiệm vụ lớn sẽ giúp doanh nghiệp trưởng thành nhanh hơn, tích lũy kinh nghiệm và nâng cao năng lực công nghệ\", ông Khang nhấn mạnh. [...] Thủ tướng giao Bộ Khoa học và Công nghệ chủ trì hoàn thiện cơ chế, chính sách thúc đẩy đổi mới sáng tạo, phát triển khoa học, công nghệ, AI, chuyển đổi số và chuyển đổi xanh; đồng thời khuyến khích doanh nghiệp đầu tư cho nghiên cứu, phát triển và ứng dụng công nghệ mới.",
+              "score": 0.42620277
+            },
+            {
+              "title": "Giáo viên kiêm nhiệm công nghệ thông tin được giảm tiết dạy",
+              "url": "https://baochinhphu.vn/giao-vien-kiem-nhiem-cong-nghe-thong-tin-duoc-giam-tiet-day-102260727101414648.htm",
+              "source": "baochinhphu.vn",
+              "summary": "Khoản 4 Điều 20 Thông tư số 20/2023/TT-BGDĐT ngày 30/10/2023 của Bộ trưởng Bộ Giáo dục và Đào tạo quy định vị trí việc làm công nghệ thông tin trong các cơ sở giáo dục phổ thông, trường dự bị đại học tiếp tục thực hiện theo các quy định hiện hành về ngạch, bậc, hạng chức danh nghề nghiệp viên chức và được xác định tương ứng với vị trí việc làm quản trị công sở cho đến khi có hướng dẫn mới. Theo đó, giáo viên kiêm nhiệm công nghệ thông tin là giáo viên được giao thực hiện nhiệm vụ của vị trí [...] Trường hợp giáo viên chỉ được giao quản lý, phụ trách phòng máy tính (phòng tin học) mà không thực hiện các nhiệm vụ của vị trí việc làm công nghệ thông tin (quản trị công sở) thì không thuộc đối tượng được giảm 3 tiết dạy/tuần theo quy định tại Thông tư số 05/2025/TT-BGDĐT. [...] Điều 11 Thông tư số 05/2025/TT-BGDĐT ngày 07/3/2025 của Bộ trưởng Bộ Giáo dục và Đào tạo quy định trường hợp nhà trường không bố trí được người làm việc ở vị trí việc làm này và phải phn công giáo viên kiêm nhiệm thì giáo viên kiêm nhiệm công tác công nghệ thông tin (bao gồm phụ trách phòng tin học) được giảm 3 tiết dạy/tuần.",
+              "score": 0.4048609
+            },
+            {
+              "title": "Muốn theo đuổi ngành Công nghệ thông tin không nên bỏ qua điều này",
+              "url": "https://laodong.vn/video/muon-theo-duoi-nganh-cong-nghe-thong-tin-khong-nen-bo-qua-dieu-nay-1740367.ldo",
+              "source": "laodong.vn",
+              "summary": "This is a modal window.\n\nThe media could not be loaded, either because the server or network failed or because the format is not supported.\n\nBeginning of dialog window. Escape will cancel and close the window.\n\nEnd of dialog window.\n\nAdvertisement\n\nVideo tiếp theo\n\n# Muốn theo đuổi ngành Công nghệ thông tin không nên bỏ qua điều này\n\nHồng Nhung  Thứ bảy, 25/07/2026 07:12 (GMT+7)\n\n[](\n\nAI đang mở ra nhiều cơ hội nhưng cũng đặt ra yêu cầu cao hơn đối với nguồn nhn lực ngành Công nghệ thông tin. [...] AI Ngành công nghệ Tuyển sinh 2026\n\nBình luận:\n\nBạn nghĩ gì về nội dung này?\n\nBạn cần đăng nhập để gửi bình luận.\n\n Gửi bình luận\n\nNgành Công nghệ thông tin giữ sức hút trước làn sóng AI\n\n## Ngành Công nghệ thông tin giữ sức hút trước làn sóng AI\n\nĐiểm sàn ngành Công nghệ thông tin của Trường Đại học Công đoàn\n\n## Điểm sàn ngành Công nghệ thông tin của Trường Đại học Công đoàn\n\nNgành Công nghệ thông tin: Thêm trường công bố điểm sàn xét tuyển năm 2026",
+              "score": 0.3996482
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "assistant_text": null,
+      "tool_calls": [
+        {
+          "name": "lookup",
+          "args": {
+            "query": "tin công nghệ",
+            "topic": "news",
+            "timeframe": "week",
+            "max_results": 5
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "tin công nghệ",
+            "topic": "news",
+            "timeframe": "week",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "tin công nghệ",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Cổ phiếu ngành công nghệ thông tin trước thách thức AI",
+                "url": "https://diendandoanhnghiep.vn/co-phieu-nganh-cong-nghe-thong-tin-truoc-thach-thuc-ai-10182420.html",
+                "source": "diendandoanhnghiep.vn",
+                "summary": "Theo dự báo mới nhất của Gartners, ước tính lĩnh vực dịch vụ công nghệ thông tin (CNTT) sẽ đạt 1.867 tỷ USD vào năm 2026 với tốc độ tăng trưởng 8,7%, và trở thành phn khúc lớn nhất trong tổng chi tiêu CNTT toàn cầu. [...] tiến liên tục ở mọi phòng ban. Vì vậy, ngành CNTT vẫn còn dư địa tăng trưởng, nhưng sẽ thuộc về những doanh nghiệp có khả năng kết hợp công nghệ, dữ liệu và hiểu biết ngành để triển khai AI ở quy mô thực tế. [...] Sở Khoa học và Công nghệ TP HCM vừa cấp Giấy chứng nhận Doanh nghiệp Công nghệ cao số 01/DNCNC cho GreenNode, đơn vị cung cấp hạ tầng AI Cloud hiệu suất cao thuộc hệ sinh thái số của VNG Group, đối tác đám my chính thức của NVIDIA.\n\nĐọc tiếp\n\nCổ phiếu ngành công nghệ thông tin: Dư địa tăng trưởng rộng trong 2026\n\n#### Cổ phiếu ngành công nghệ thông tin: Dư địa tăng trưởng rộng trong 2026\n\nHợp tác để thúc đẩy ngành công nghệ cao của Việt Nam",
+                "score": 0.5082762
+              },
+              {
+                "title": "Hàng công nghệ thông tin cũ nhập khẩu để gia công phải tái xuất toàn bộ",
+                "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/hang-cong-nghe-thong-tin-cu-nhap-khau-de-gia-cong-phai-tai-xuat-toan-bo-162720.html",
+                "source": "thuehaiquan.tapchikinhtetaichinh.vn",
+                "summary": "Tuy nhiên, Cục Công nghiệp công nghệ thông tin lưu ý hoạt động gia công phải đúng bản chất, phạm vi theo Luật Thương mại năm 2005 và Thông tư số 26/2025/TT-BKHCN. Các công đoạn được thực hiện gồm thay thế linh kiện, lắp ráp, sửa chữa, phục hồi, nâng cấp chức năng hoặc làm mới sản phẩm để có tính năng, hình thức tương đương sản phẩm mới cùng chủng loại. [...] Cục Công nghiệp công nghệ thông tin (Bộ Khoa học và Công nghệ) vừa có Văn bản số 1529/CNCNTT-CL gửi Cục Hải quan, hướng dẫn việc nhập khẩu, gia công và tái xuất hàng hóa thuộc Danh mục sản phẩm công nghệ thông tin đã qua sử dụng cấm nhập khẩu. [...] Đối với trường hợp Công ty TNHH Luxshare-ICT (Việt Nam), doanh nghiệp được tiếp tục thực hiện hoạt động gia công, sửa chữa theo nội dung và thời hạn đã được cho phép tại Văn bản số 5544/BTTTT-CNICT ngày 11/11/2022.",
+                "score": 0.4804549
+              },
+              {
+                "title": "Tạo đường băng để “đại bàng” công nghệ Việt cất cánh  | Tin nhanh chứng khoán",
+                "url": "https://www.tinnhanhchungkhoan.vn/tao-duong-bang-de-dai-bang-cong-nghe-viet-cat-canh-post394533.html",
+                "source": "tinnhanhchungkhoan.vn",
+                "summary": "Hầu hết các cường quốc công nghệ đều sở hữu những doanh nghiệp giữ vai trò \"quân chủ lực\" trong các lĩnh vực chiến lược. Trung Quốc có Huawei trong viễn thông và công nghệ số; Hàn Quốc có Samsung, LG trong điện tử, bán dẫn; Đài Loan có TSMC trong công nghiệp chip; Mỹ có NVIDIA, Microsoft, Google, hay SpaceX dẫn dắt các lĩnh vực trí tuệ nhân tạo (AI), điện toán đám mây và công nghệ không gian. [...] \"Chính phủ cần mạnh dạn giao cho doanh nghiệp Việt Nam những dự án lớn, những bài toán khó và những nhiệm vụ chiến lược. Chính áp lực từ các nhiệm vụ lớn sẽ giúp doanh nghiệp trưởng thành nhanh hơn, tích lũy kinh nghiệm và nâng cao năng lực công nghệ\", ông Khang nhấn mạnh. [...] Thủ tướng giao Bộ Khoa học và Công nghệ chủ trì hoàn thiện cơ chế, chính sách thúc đẩy đổi mới sáng tạo, phát triển khoa học, công nghệ, AI, chuyển đổi số và chuyển đổi xanh; đồng thời khuyến khích doanh nghiệp đầu tư cho nghiên cứu, phát triển và ứng dụng công nghệ mới.",
+                "score": 0.42620277
+              },
+              {
+                "title": "Giáo viên kiêm nhiệm công nghệ thông tin được giảm tiết dạy",
+                "url": "https://baochinhphu.vn/giao-vien-kiem-nhiem-cong-nghe-thong-tin-duoc-giam-tiet-day-102260727101414648.htm",
+                "source": "baochinhphu.vn",
+                "summary": "Khoản 4 Điều 20 Thông tư số 20/2023/TT-BGDĐT ngày 30/10/2023 của Bộ trưởng Bộ Giáo dục và Đào tạo quy định vị trí việc làm công nghệ thông tin trong các cơ sở giáo dục phổ thông, trường dự bị đại học tiếp tục thực hiện theo các quy định hiện hành về ngạch, bậc, hạng chức danh nghề nghiệp viên chức và được xác định tương ứng với vị trí việc làm quản trị công sở cho đến khi có hướng dẫn mới. Theo đó, giáo viên kiêm nhiệm công nghệ thông tin là giáo viên được giao thực hiện nhiệm vụ của vị trí [...] Trường hợp giáo viên chỉ được giao quản lý, phụ trách phòng máy tính (phòng tin học) mà không thực hiện các nhiệm vụ của vị trí việc làm công nghệ thông tin (quản trị công sở) thì không thuộc đối tượng được giảm 3 tiết dạy/tuần theo quy định tại Thông tư số 05/2025/TT-BGDĐT. [...] Điều 11 Thông tư số 05/2025/TT-BGDĐT ngày 07/3/2025 của Bộ trưởng Bộ Giáo dục và Đào tạo quy định trường hợp nhà trường không bố trí được người làm việc ở vị trí việc làm này và phải phn công giáo viên kiêm nhiệm thì giáo viên kiêm nhiệm công tác công nghệ thông tin (bao gồm phụ trách phòng tin học) được giảm 3 tiết dạy/tuần.",
+                "score": 0.4048609
+              },
+              {
+                "title": "Muốn theo đuổi ngành Công nghệ thông tin không nên bỏ qua điều này",
+                "url": "https://laodong.vn/video/muon-theo-duoi-nganh-cong-nghe-thong-tin-khong-nen-bo-qua-dieu-nay-1740367.ldo",
+                "source": "laodong.vn",
+                "summary": "This is a modal window.\n\nThe media could not be loaded, either because the server or network failed or because the format is not supported.\n\nBeginning of dialog window. Escape will cancel and close the window.\n\nEnd of dialog window.\n\nAdvertisement\n\nVideo tiếp theo\n\n# Muốn theo đuổi ngành Công nghệ thông tin không nên bỏ qua điều này\n\nHồng Nhung  Thứ bảy, 25/07/2026 07:12 (GMT+7)\n\n[](\n\nAI đang mở ra nhiều cơ hội nhưng cũng đặt ra yêu cầu cao hơn đối với nguồn nhn lực ngành Công nghệ thông tin. [...] AI Ngành công nghệ Tuyển sinh 2026\n\nBình luận:\n\nBạn nghĩ gì về nội dung này?\n\nBạn cần đăng nhập để gửi bình luận.\n\n Gửi bình luận\n\nNgành Công nghệ thông tin giữ sức hút trước làn sóng AI\n\n## Ngành Công nghệ thông tin giữ sức hút trước làn sóng AI\n\nĐiểm sàn ngành Công nghệ thông tin của Trường Đại học Công đoàn\n\n## Điểm sàn ngành Công nghệ thông tin của Trường Đại học Công đoàn\n\nNgành Công nghệ thông tin: Thêm trường công bố điểm sàn xét tuyển năm 2026",
+                "score": 0.3996482
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "assistant_text": "Dưới đây là một số tin công nghệ nổi bật trong tuần này:\n\n1. **Cổ phiếu ngành công nghệ thông tin trước thách thức AI**  \n   Dự báo của Gartners cho thấy lĩnh vực dịch vụ công nghệ thông tin sẽ đạt 1.867 tỷ USD vào năm 2026 với tốc độ tăng trưởng 8,7%. Ngành CNTT vẫn còn dư địa tăng trưởng, nhưng sẽ thuộc về những doanh nghiệp có khả năng kết hợp công nghệ và dữ liệu để triển khai AI.  \n   [Đọc thêm](https://diendandoanhnghiep.vn/co-phieu-nganh-cong-nghe-thong-tin-truoc-thach-thuc-ai-10182420.html) - Diễn đàn Doanh nghiệp\n\n2. **Hàng công nghệ thông tin cũ nhập khẩu để gia công phải tái xuất toàn bộ**  \n   Cục Công nghiệp công nghệ thông tin đã có hướng dẫn về việc nhập khẩu và gia công hàng hóa công nghệ thông tin đã qua sử dụng. Các công đoạn gia công phải tuân thủ theo quy định của pháp luật.  \n   [Đọc thêm](https://thuehaiquan.tapchikinhtetaichinh.vn/hang-cong-nghe-thong-tin-cu-nhap-khau-de-gia-cong-phai-tai-xuat-toan-bo-162720.html) - Tạp chí Kinh tế Tài chính\n\n3. **Tạo đường băng để “đại bàng” công nghệ Việt cất cánh**  \n   Chính phủ cần giao cho doanh nghiệp Việt Nam những dự án lớn để thúc đẩy sự phát triển công nghệ. Các cường quốc công nghệ đều có những doanh nghiệp chủ lực trong các lĩnh vực chiến lược.  \n   [Đọc thêm](https://www.tinnhanhchungkhoan.vn/tao-duong-bang-de-dai-bang-cong-nghe-viet-cat-canh-post394533.html) - Tin nhanh Chứng khoán\n\n4. **Giáo viên kiêm nhiệm công nghệ thông tin được giảm tiết dạy**  \n   Theo quy định mới, giáo viên kiêm nhiệm công nghệ thông tin sẽ được giảm 3 tiết dạy/tuần nếu họ thực hiện nhiệm vụ quản trị công sở.  \n   [Đọc thêm](https://baochinhphu.vn/giao-vien-kiem-nhiem-cong-nghe-thong-tin-duoc-giam-tiet-day-102260727101414648.htm) - Báo Chính phủ\n\n5. **Muốn theo đuổi ngành Công nghệ thông tin không nên bỏ qua điều này**  \n   Ngành công nghệ thông tin đang mở ra nhiều cơ hội, nhưng cũng đặt ra yêu cầu cao hơn đối với nguồn nhân lực.  \n   [Đọc thêm](https://laodong.vn/video/muon-theo-duoi-nganh-cong-nghe-thong-tin-khong-nen-bo-qua-dieu-nay-1740367.ldo) - Lao động\n\nNếu bạn cần thêm thông tin chi tiết về bất kỳ bài viết nào, hãy cho tôi biết!",
+      "tool_calls": [],
+      "tool_results": []
+    }
+  ],
+  "tool_events": [
+    {
+      "tool": "lookup",
+      "args": {
+        "query": "tin công nghệ",
+        "topic": "news",
+        "timeframe": "week",
+        "max_results": 5
+      },
+      "result": {
+        "tool": "web_search",
+        "query": "tin công nghệ",
+        "topic": "news",
+        "timeframe": "week",
+        "items": [
+          {
+            "title": "Cổ phiếu ngành công nghệ thông tin trước thách thức AI",
+            "url": "https://diendandoanhnghiep.vn/co-phieu-nganh-cong-nghe-thong-tin-truoc-thach-thuc-ai-10182420.html",
+            "source": "diendandoanhnghiep.vn",
+            "summary": "Theo dự báo mới nhất của Gartners, ước tính lĩnh vực dịch vụ công nghệ thông tin (CNTT) sẽ đạt 1.867 tỷ USD vào năm 2026 với tốc độ tăng trưởng 8,7%, và trở thành phn khúc lớn nhất trong tổng chi tiêu CNTT toàn cầu. [...] tiến liên tục ở mọi phòng ban. Vì vậy, ngành CNTT vẫn còn dư địa tăng trưởng, nhưng sẽ thuộc về những doanh nghiệp có khả năng kết hợp công nghệ, dữ liệu và hiểu biết ngành để triển khai AI ở quy mô thực tế. [...] Sở Khoa học và Công nghệ TP HCM vừa cấp Giấy chứng nhận Doanh nghiệp Công nghệ cao số 01/DNCNC cho GreenNode, đơn vị cung cấp hạ tầng AI Cloud hiệu suất cao thuộc hệ sinh thái số của VNG Group, đối tác đám my chính thức của NVIDIA.\n\nĐọc tiếp\n\nCổ phiếu ngành công nghệ thông tin: Dư địa tăng trưởng rộng trong 2026\n\n#### Cổ phiếu ngành công nghệ thông tin: Dư địa tăng trưởng rộng trong 2026\n\nHợp tác để thúc đẩy ngành công nghệ cao của Việt Nam",
+            "score": 0.5082762
+          },
+          {
+            "title": "Hàng công nghệ thông tin cũ nhập khẩu để gia công phải tái xuất toàn bộ",
+            "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/hang-cong-nghe-thong-tin-cu-nhap-khau-de-gia-cong-phai-tai-xuat-toan-bo-162720.html",
+            "source": "thuehaiquan.tapchikinhtetaichinh.vn",
+            "summary": "Tuy nhiên, Cục Công nghiệp công nghệ thông tin lưu ý hoạt động gia công phải đúng bản chất, phạm vi theo Luật Thương mại năm 2005 và Thông tư số 26/2025/TT-BKHCN. Các công đoạn được thực hiện gồm thay thế linh kiện, lắp ráp, sửa chữa, phục hồi, nâng cấp chức năng hoặc làm mới sản phẩm để có tính năng, hình thức tương đương sản phẩm mới cùng chủng loại. [...] Cục Công nghiệp công nghệ thông tin (Bộ Khoa học và Công nghệ) vừa có Văn bản số 1529/CNCNTT-CL gửi Cục Hải quan, hướng dẫn việc nhập khẩu, gia công và tái xuất hàng hóa thuộc Danh mục sản phẩm công nghệ thông tin đã qua sử dụng cấm nhập khẩu. [...] Đối với trường hợp Công ty TNHH Luxshare-ICT (Việt Nam), doanh nghiệp được tiếp tục thực hiện hoạt động gia công, sửa chữa theo nội dung và thời hạn đã được cho phép tại Văn bản số 5544/BTTTT-CNICT ngày 11/11/2022.",
+            "score": 0.4804549
+          },
+          {
+            "title": "Tạo đường băng để “đại bàng” công nghệ Việt cất cánh  | Tin nhanh chứng khoán",
+            "url": "https://www.tinnhanhchungkhoan.vn/tao-duong-bang-de-dai-bang-cong-nghe-viet-cat-canh-post394533.html",
+            "source": "tinnhanhchungkhoan.vn",
+            "summary": "Hầu hết các cường quốc công nghệ đều sở hữu những doanh nghiệp giữ vai trò \"quân chủ lực\" trong các lĩnh vực chiến lược. Trung Quốc có Huawei trong viễn thông và công nghệ số; Hàn Quốc có Samsung, LG trong điện tử, bán dẫn; Đài Loan có TSMC trong công nghiệp chip; Mỹ có NVIDIA, Microsoft, Google, hay SpaceX dẫn dắt các lĩnh vực trí tuệ nhân tạo (AI), điện toán đám mây và công nghệ không gian. [...] \"Chính phủ cần mạnh dạn giao cho doanh nghiệp Việt Nam những dự án lớn, những bài toán khó và những nhiệm vụ chiến lược. Chính áp lực từ các nhiệm vụ lớn sẽ giúp doanh nghiệp trưởng thành nhanh hơn, tích lũy kinh nghiệm và nâng cao năng lực công nghệ\", ông Khang nhấn mạnh. [...] Thủ tướng giao Bộ Khoa học và Công nghệ chủ trì hoàn thiện cơ chế, chính sách thúc đẩy đổi mới sáng tạo, phát triển khoa học, công nghệ, AI, chuyển đổi số và chuyển đổi xanh; đồng thời khuyến khích doanh nghiệp đầu tư cho nghiên cứu, phát triển và ứng dụng công nghệ mới.",
+            "score": 0.42620277
+          },
+          {
+            "title": "Giáo viên kiêm nhiệm công nghệ thông tin được giảm tiết dạy",
+            "url": "https://baochinhphu.vn/giao-vien-kiem-nhiem-cong-nghe-thong-tin-duoc-giam-tiet-day-102260727101414648.htm",
+            "source": "baochinhphu.vn",
+            "summary": "Khoản 4 Điều 20 Thông tư số 20/2023/TT-BGDĐT ngày 30/10/2023 của Bộ trưởng Bộ Giáo dục và Đào tạo quy định vị trí việc làm công nghệ thông tin trong các cơ sở giáo dục phổ thông, trường dự bị đại học tiếp tục thực hiện theo các quy định hiện hành về ngạch, bậc, hạng chức danh nghề nghiệp viên chức và được xác định tương ứng với vị trí việc làm quản trị công sở cho đến khi có hướng dẫn mới. Theo đó, giáo viên kiêm nhiệm công nghệ thông tin là giáo viên được giao thực hiện nhiệm vụ của vị trí [...] Trường hợp giáo viên chỉ được giao quản lý, phụ trách phòng máy tính (phòng tin học) mà không thực hiện các nhiệm vụ của vị trí việc làm công nghệ thông tin (quản trị công sở) thì không thuộc đối tượng được giảm 3 tiết dạy/tuần theo quy định tại Thông tư số 05/2025/TT-BGDĐT. [...] Điều 11 Thông tư số 05/2025/TT-BGDĐT ngày 07/3/2025 của Bộ trưởng Bộ Giáo dục và Đào tạo quy định trường hợp nhà trường không bố trí được người làm việc ở vị trí việc làm này và phải phn công giáo viên kiêm nhiệm thì giáo viên kiêm nhiệm công tác công nghệ thông tin (bao gồm phụ trách phòng tin học) được giảm 3 tiết dạy/tuần.",
+            "score": 0.4048609
+          },
+          {
+            "title": "Muốn theo đuổi ngành Công nghệ thông tin không nên bỏ qua điều này",
+            "url": "https://laodong.vn/video/muon-theo-duoi-nganh-cong-nghe-thong-tin-khong-nen-bo-qua-dieu-nay-1740367.ldo",
+            "source": "laodong.vn",
+            "summary": "This is a modal window.\n\nThe media could not be loaded, either because the server or network failed or because the format is not supported.\n\nBeginning of dialog window. Escape will cancel and close the window.\n\nEnd of dialog window.\n\nAdvertisement\n\nVideo tiếp theo\n\n# Muốn theo đuổi ngành Công nghệ thông tin không nên bỏ qua điều này\n\nHồng Nhung  Thứ bảy, 25/07/2026 07:12 (GMT+7)\n\n[](\n\nAI đang mở ra nhiều cơ hội nhưng cũng đặt ra yêu cầu cao hơn đối với nguồn nhn lực ngành Công nghệ thông tin. [...] AI Ngành công nghệ Tuyển sinh 2026\n\nBình luận:\n\nBạn nghĩ gì về nội dung này?\n\nBạn cần đăng nhập để gửi bình luận.\n\n Gửi bình luận\n\nNgành Công nghệ thông tin giữ sức hút trước làn sóng AI\n\n## Ngành Công nghệ thông tin giữ sức hút trước làn sóng AI\n\nĐiểm sàn ngành Công nghệ thông tin của Trường Đại học Công đoàn\n\n## Điểm sàn ngành Công nghệ thông tin của Trường Đại học Công đoàn\n\nNgành Công nghệ thông tin: Thêm trường công bố điểm sàn xét tuyển năm 2026",
+            "score": 0.3996482
+          }
+        ]
+      }
+    }
+  ],
+  "updated_at": "2026-07-29T12:22:40"
+}

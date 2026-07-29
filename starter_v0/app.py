@@ -178,7 +178,7 @@ if prompt := st.chat_input("Ask a research question..."):
 
     # Display artifact version and transcript info
     st.divider()
-    st.caption(f"Artifact version: {artifact_version.get('artifact_version', 'N/A')} | Prompt hash: {artifact_version.get('prompt_hash', 'N/A')[:16]}... | Tools hash: {artifact_version.get('tools_hash', 'N/A')[:16]}...")
+    st.caption(f"Artifact version: {artifact_version.artifact_version} | Prompt hash: {artifact_version.prompt_hash[:16]}... | Tools hash: {artifact_version.tools_hash[:16]}...")
     st.caption(f"Transcript saved to `{ts_path.name}`")
 
     st.success("Done!")
